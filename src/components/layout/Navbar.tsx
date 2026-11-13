@@ -1,0 +1,104 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+
+const navLinks = [
+  { name: "Solutions", href: "/solutions" },
+  { name: "Projects", href: "/projects" },
+  { name: "About", href: "/about" },
+];
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isDarkHero = pathname === "/" || pathname === "/about" || pathname.startsWith("/solutions");
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/85 backdrop-blur-md border-b border-white/10 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo Brand */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <span className="text-2xl font-black tracking-widest text-white uppercase group-hover:text-blue-400 transition-colors">
+              AMAN
+            </span>
+            <span className="hidden sm:inline-block h-4 w-px bg-white/20" />
+            <span className="hidden sm:inline-block text-[10px] tracking-wider uppercase text-slate-400 font-medium leading-tight">
+              Anugerah Makmur<br />Andalan
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-sm font-medium tracking-wide transition-colors hover:text-white ${
+                    isActive ? "text-white font-semibold" : "text-slate-300"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* CTA Button */}
+          <div className="hidden md:flex items-center">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm rounded-none border border-blue-500/30"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-slate-300 hover:text-white focus:outline-none"
+              aria-label="Toggle Menu"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {isOpen && (
+        <div className="md:hidden bg-navy-950 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="block py-2 text-sm font-medium text-slate-200 hover:text-white tracking-wide"
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="pt-2">
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
