@@ -18,7 +18,6 @@ import {
   Activity,
   Factory,
 } from "lucide-react";
-import { solutionsData } from "@/data/solutions";
 import { generalFaqs } from "@/data/faq";
 
 const stats = [

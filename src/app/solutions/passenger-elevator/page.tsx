@@ -8,8 +8,6 @@ import {
   Sliders,
   Sparkles,
   Accessibility,
-  CheckCircle2,
-  ChevronDown,
 } from "lucide-react";
 
 export const metadata = {

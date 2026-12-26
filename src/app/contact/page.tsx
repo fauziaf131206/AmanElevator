@@ -1,16 +1,36 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, Send, ChevronDown, CheckCircle } from "lucide-react";
+import { MapPin, Send, ChevronDown, CheckCircle } from "lucide-react";
 import { generalFaqs } from "@/data/faq";
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    company: "",
+    email: "",
+    phone: "",
+    projectType: "Commercial Building",
+    message: "",
+  });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(generalFaqs[0].id);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormSubmitted(true);
+  };
+
+  const handleReset = () => {
+    setFormData({
+      fullName: "",
+      company: "",
+      email: "",
+      phone: "",
+      projectType: "Commercial Building",
+      message: "",
+    });
+    setFormSubmitted(false);
   };
 
   return (
@@ -96,8 +116,8 @@ export default function ContactPage() {
                   Terima kasih telah menghubungi AMAN. Tim engineer teknis kami akan meninjau spesifikasi Anda dan merespons dalam 1x24 jam kerja.
                 </p>
                 <button
-                  onClick={() => setFormSubmitted(false)}
-                  className="mt-4 px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-slate-900 text-white"
+                  onClick={handleReset}
+                  className="mt-4 px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-slate-900 text-white cursor-pointer hover:bg-slate-800 transition-colors"
                 >
                   Kirim Pesan Lain
                 </button>
@@ -106,23 +126,39 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label
+                      htmlFor="fullName"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                    >
                       Nama Lengkap *
                     </label>
                     <input
+                      id="fullName"
                       required
                       type="text"
                       placeholder="John Doe"
+                      value={formData.fullName}
+                      onChange={(e) =>
+                        setFormData({ ...formData, fullName: e.target.value })
+                      }
                       className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label
+                      htmlFor="company"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                    >
                       Perusahaan / Organisasi
                     </label>
                     <input
+                      id="company"
                       type="text"
                       placeholder="PT. Maju Mundur"
+                      value={formData.company}
+                      onChange={(e) =>
+                        setFormData({ ...formData, company: e.target.value })
+                      }
                       className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                   </div>
@@ -130,36 +166,59 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                    >
                       Email Bisnis *
                     </label>
                     <input
+                      id="email"
                       required
                       type="email"
                       placeholder="john@example.com"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
                       className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label
+                      htmlFor="phone"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                    >
                       WhatsApp / Telepon *
                     </label>
                     <input
+                      id="phone"
                       required
                       type="tel"
                       placeholder="+62 812 3456 7890"
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
                       className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label
+                    htmlFor="projectType"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
                     Jenis Proyek
                   </label>
                   <select
+                    id="projectType"
+                    value={formData.projectType}
+                    onChange={(e) =>
+                      setFormData({ ...formData, projectType: e.target.value })
+                    }
                     className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
-                    defaultValue="Commercial Building"
                   >
                     <option value="Commercial Building">Gedung Komersial / Perkantoran</option>
                     <option value="Residential">Residensial / Apartemen</option>
@@ -171,13 +230,21 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+                  >
                     Pesan / Spesifikasi Kebutuhan *
                   </label>
                   <textarea
+                    id="message"
                     required
                     rows={4}
                     placeholder="Jelaskan kebutuhan kapasitas, jumlah lantai, lokasi proyek, dan jadwal pelaksanaan..."
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                   />
                 </div>
@@ -233,9 +300,8 @@ export default function ContactPage() {
                 >
                   <span className="text-sm sm:text-base pr-4">{faq.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${
-                      isOpen ? "rotate-180 text-blue-600" : ""
-                    }`}
+                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? "rotate-180 text-blue-600" : ""
+                      }`}
                   />
                 </button>
                 {isOpen && (
