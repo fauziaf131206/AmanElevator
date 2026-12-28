@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Aturan Desain Halaman
+
+- Halaman **About** (`/about`), **Solutions** (`/solutions`), **Projects** (`/projects`), dan **Contact** (`/contact`) wajib menggunakan tema **light editorial**:
+  - Latar belakang putih (`bg-white`).
+  - Teks hitam / navy gelap (`text-slate-900` / `#0A192F`).
+  - Border tipis (`border-slate-200`).
+  - Tanpa dark navy grid (`.engineering-grid` gelap) pada bagian hero.

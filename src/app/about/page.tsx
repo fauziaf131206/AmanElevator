@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Wrench, RefreshCw, Cpu } from "lucide-react";
+import { ArrowRight, ShieldCheck, Wrench, RefreshCw, Cpu } from "lucide-react";
 import { timelineData } from "@/data/timeline";
 
 export const metadata = {
@@ -34,31 +34,30 @@ const expertise = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative bg-navy-950 text-white py-24 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 engineering-grid opacity-20 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-4">
+    <div className="bg-white text-slate-900">
+      {/* Hero Section - Light Editorial */}
+      <section className="bg-white border-b border-slate-200 py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB] font-semibold mb-4">
             Tentang Perusahaan
           </p>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight uppercase max-w-4xl leading-tight">
-            Building the Future of Vertical Mobility.
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase max-w-4xl mx-auto leading-[1.08] text-[#0A192F]">
+            BUILDING THE FUTURE OF VERTICAL MOBILITY
           </h1>
         </div>
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-20 border-b border-slate-100">
+      <section className="py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#0A192F] leading-tight">
                 Keunggulan Arsitektural dalam Setiap Pergerakan.
               </h2>
-              <div className="w-16 h-1 bg-blue-600 mt-6" />
+              <div className="w-12 h-0.5 bg-[#2563EB] mt-6" />
             </div>
-            <div className="lg:col-span-7 space-y-6 text-slate-600 leading-relaxed">
+            <div className="lg:col-span-7 space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed">
               <p>
                 Di AMAN, kami memandang mobilitas vertikal lebih dari sekadar fungsi mekanis; ini adalah urat nadi arsitektur modern. Kami merancang, membangun, dan memelihara sistem elevator dan eskalator yang mengintegrasikan rekayasa presisi dengan keandalan absolut, memastikan aliran pergerakan yang mulus dalam struktur paling kompleks sekalipun.
               </p>
@@ -71,11 +70,13 @@ export default function AboutPage() {
       </section>
 
       {/* Keahlian Teknis Section */}
-      <section className="py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Keahlian Teknis</h2>
-            <p className="mt-3 text-slate-600 text-sm">
+      <section className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-slate-50/70 border border-slate-200 px-6 py-16 sm:px-12 sm:py-20">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0A192F]">
+              Keahlian Teknis
+            </h2>
+            <p className="mt-3 text-slate-500 text-xs sm:text-sm">
               Solusi komprehensif untuk siklus hidup mobilitas vertikal.
             </p>
           </div>
@@ -86,10 +87,10 @@ export default function AboutPage() {
               return (
                 <div
                   key={index}
-                  className="bg-white p-8 border border-slate-200 hover:border-blue-600 transition-all hover:shadow-md group"
+                  className="bg-white p-8 border border-slate-200 hover:border-[#2563EB] transition-colors group"
                 >
-                  <Icon className="w-8 h-8 text-blue-600 mb-6 group-hover:scale-110 transition-transform" />
-                  <h3 className="text-xs uppercase tracking-widest font-bold text-slate-900 mb-3">
+                  <Icon className="w-7 h-7 text-[#2563EB] mb-6" />
+                  <h3 className="text-[11px] uppercase tracking-widest font-bold text-[#0A192F] mb-3">
                     {item.title}
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -102,46 +103,83 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Jejak Struktural (Timeline) */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-16">
+      {/* Jejak Struktural (Alternating Editorial Timeline) */}
+      <section className="py-24 sm:py-28">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-[#0A192F] mb-16">
             Jejak Struktural Kami
           </h2>
 
-          <div className="relative border-l-2 border-blue-600/30 ml-4 md:ml-1/2 space-y-12 pl-6 md:pl-8">
-            {timelineData.map((item, idx) => (
-              <div key={idx} className="relative group">
-                <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-white shadow" />
-                <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
-                  {item.year}
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 mt-1 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+          <div className="relative">
+            {/* Vertical Center Line (Desktop) & Left Line (Mobile) */}
+            <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-slate-200 -translate-x-1/2" />
+            <div className="md:hidden absolute left-2 top-2 bottom-2 w-px bg-slate-200" />
+
+            <div className="space-y-12 md:space-y-16">
+              {timelineData.map((item, idx) => {
+                const isLeft = idx % 2 === 0;
+                return (
+                  <div
+                    key={idx}
+                    className="relative grid grid-cols-1 md:grid-cols-2 items-start"
+                  >
+                    {/* Center Node */}
+                    <div className="absolute left-2 md:left-1/2 top-1.5 w-3 h-3 rounded-full bg-white border-2 border-[#2563EB] -translate-x-1/2 z-10" />
+
+                    {isLeft ? (
+                      <>
+                        <div className="pl-8 md:pl-0 md:pr-12 md:text-right">
+                          <span className="text-xs font-semibold text-[#2563EB] tracking-wider block">
+                            {item.year}
+                          </span>
+                          <h3 className="text-base sm:text-lg font-bold text-[#0A192F] mt-1 mb-2">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed md:ml-auto max-w-sm">
+                            {item.description}
+                          </p>
+                        </div>
+                        <div className="hidden md:block" />
+                      </>
+                    ) : (
+                      <>
+                        <div className="hidden md:block" />
+                        <div className="pl-8 md:pl-12 md:text-left">
+                          <span className="text-xs font-semibold text-[#2563EB] tracking-wider block">
+                            {item.year}
+                          </span>
+                          <h3 className="text-base sm:text-lg font-bold text-[#0A192F] mt-1 mb-2">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
+                            {item.description}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-navy-950 text-white py-20 text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
+      <section className="bg-[#0A192F] text-white py-24 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight mb-4">
-            Let&apos;s Move Your Project Forward
+            LET&apos;S MOVE YOUR PROJECT FORWARD
           </h2>
-          <p className="text-slate-300 text-sm max-w-xl mx-auto mb-8">
+          <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mb-8 leading-relaxed">
             Konsultasikan kebutuhan teknis infrastruktur vertikal Anda dengan tim engineering kami.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs tracking-wider uppercase transition-all"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs tracking-wider uppercase transition-colors"
           >
-            Mulai Konsultasi <ArrowUpRight className="w-4 h-4" />
+            <span>MULAI KONSULTASI</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

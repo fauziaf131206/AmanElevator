@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { MapPin, Send, ChevronDown, CheckCircle } from "lucide-react";
 import { generalFaqs } from "@/data/faq";
 
@@ -262,12 +263,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map Section Mockup */}
+      {/* Map Section */}
       <section className="bg-slate-100 py-16 border-t border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-200 border border-slate-300 h-64 sm:h-80 relative flex items-center justify-center overflow-hidden">
-            <div className="absolute inset-0 engineering-grid opacity-20" />
-            <div className="text-center p-6 bg-white/90 backdrop-blur-sm border border-slate-300 shadow max-w-sm">
+            <Image
+              src="/images/map-jakarta.jpg"
+              alt="Peta Lokasi Kantor AMAN Sudirman Kuningan Jakarta"
+              fill
+              className="object-cover"
+            />
+            <div className="relative z-10 text-center p-6 bg-white/95 backdrop-blur-sm border border-slate-300 shadow max-w-sm">
               <MapPin className="w-6 h-6 text-blue-600 mx-auto mb-2" />
               <p className="font-bold text-slate-900 text-sm">Wisma AMAN - Lt. 15</p>
               <p className="text-xs text-slate-600 mt-1">

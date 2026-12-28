@@ -16,16 +16,16 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/85 backdrop-blur-md border-b border-white/10 text-white">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-slate-200 text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo Brand */}
           <Link href="/" className="flex items-center gap-3 group">
-            <span className="text-2xl font-black tracking-widest text-white uppercase group-hover:text-blue-400 transition-colors">
+            <span className="text-2xl font-black tracking-widest text-slate-900 uppercase group-hover:text-blue-600 transition-colors">
               AMAN
             </span>
-            <span className="hidden sm:inline-block h-4 w-px bg-white/20" />
-            <span className="hidden sm:inline-block text-[10px] tracking-wider uppercase text-slate-400 font-medium leading-tight">
+            <span className="hidden sm:inline-block h-4 w-px bg-slate-300" />
+            <span className="hidden sm:inline-block text-[10px] tracking-wider uppercase text-slate-500 font-medium leading-tight">
               Anugerah Makmur<br />Andalan
             </span>
           </Link>
@@ -38,8 +38,8 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors hover:text-white ${
-                    isActive ? "text-white font-semibold" : "text-slate-300"
+                  className={`text-sm font-medium tracking-wide transition-colors hover:text-slate-900 ${
+                    isActive ? "text-slate-900 font-semibold" : "text-slate-600"
                   }`}
                 >
                   {link.name}
@@ -52,7 +52,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm rounded-none border border-blue-500/30"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-[#0A192F] hover:bg-[#132A4A] text-white transition-all shadow-sm rounded-none border border-[#0A192F]"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -63,7 +63,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-slate-300 hover:text-white focus:outline-none"
+              className="p-2 text-slate-700 hover:text-slate-900 focus:outline-none"
               aria-label="Toggle Menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -74,22 +74,27 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-navy-950 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="block py-2 text-sm font-medium text-slate-200 hover:text-white tracking-wide"
-            >
-              {link.name}
-            </Link>
-          ))}
+        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={`block py-2 text-sm font-medium hover:text-slate-900 tracking-wide ${
+                  isActive ? "text-slate-900 font-semibold" : "text-slate-700"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
           <div className="pt-2">
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase bg-blue-600 hover:bg-blue-700 text-white"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase bg-[#0A192F] hover:bg-[#132A4A] text-white"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-4 h-4" />

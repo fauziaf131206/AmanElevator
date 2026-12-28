@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { solutionsData } from "@/data/solutions";
 
@@ -40,22 +41,25 @@ export default function SolutionsPage() {
                 isReversed ? "lg:flex-row-reverse" : ""
               }`}
             >
-              {/* Product Visual Mockup */}
+              {/* Product Visual */}
               <div
-                className={`lg:col-span-7 bg-slate-900 border border-slate-200 relative aspect-16/10 flex items-center justify-center overflow-hidden group shadow-lg ${
+                className={`lg:col-span-7 bg-slate-900 border border-slate-200 relative aspect-16/10 flex items-end overflow-hidden group shadow-lg ${
                   isReversed ? "lg:order-2" : "lg:order-1"
                 }`}
               >
-                <div className="absolute inset-0 engineering-grid opacity-30" />
-                <div className="text-center p-8 relative z-10">
-                  <span className="text-6xl font-black text-white/10 tracking-widest block mb-2">
-                    {item.number}
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
+                <div className="p-6 sm:p-8 relative z-10">
+                  <span className="text-xs font-mono text-blue-400 tracking-widest block mb-1">
+                    {item.number} / {item.category}
                   </span>
                   <p className="text-lg font-bold text-white tracking-wider uppercase">
                     {item.title}
-                  </p>
-                  <p className="text-xs text-blue-400 mt-1 uppercase tracking-widest">
-                    Spesifikasi Standar AMAN
                   </p>
                 </div>
               </div>
