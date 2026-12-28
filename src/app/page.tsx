@@ -120,49 +120,47 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-slate-900">
-      {/* 1. Hero Section (Dark Navy - 2 Columns) */}
-      <section className="relative bg-[#060D17] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-32 pb-20 lg:pt-36 lg:pb-24">
-            {/* Left Column: Title, Subtitle, CTA */}
-            <div className="lg:col-span-7 space-y-6 relative z-10">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.05]">
-                ENGINEERED FOR <br />
-                BETTER MOVEMENT.
-              </h1>
+      {/* 1. Hero Section (Dark Navy - Full-Bleed Right Image) */}
+      <section className="relative bg-[#060D17] text-white overflow-hidden min-h-[82vh] flex items-center">
+        {/* Full-Bleed Right Image & Smooth Blend Gradients */}
+        <div className="absolute right-0 inset-y-0 w-full lg:w-[58%] pointer-events-none">
+          <Image
+            src="/images/passenger-elevator.jpg"
+            alt="AMAN Glass Passenger Elevator"
+            fill
+            priority
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[#060D17]/55 lg:bg-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#060D17] via-[#060D17]/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060D17]/60 via-transparent to-[#060D17]/40" />
+        </div>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                Solusi elevator dan lift yang dirancang untuk berbagai kebutuhan hunian, komersial, dan industri. Kami membangun untuk ketahanan, keamanan, dan performa tinggi.
-              </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-28 pb-16">
+          <div className="max-w-2xl space-y-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.05]">
+              ENGINEERED FOR <br />
+              BETTER MOVEMENT.
+            </h1>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/solutions"
-                  className="px-7 py-3.5 bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Lihat Solusi</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-7 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-bold text-xs tracking-wider uppercase transition-colors"
-                >
-                  Konsultasikan Proyek Anda
-                </Link>
-              </div>
-            </div>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+              Solusi elevator dan lift yang dirancang untuk berbagai kebutuhan hunian, komersial, dan industri. Kami membangun untuk ketahanan, keamanan, dan performa tinggi.
+            </p>
 
-            {/* Right Column: Elevator Image with Left Blend Gradient */}
-            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-[540px] w-full bg-slate-800 overflow-hidden">
-              <Image
-                src="/images/passenger-elevator.jpg"
-                alt="AMAN Glass Passenger Elevator"
-                fill
-                priority
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#060D17] via-[#060D17]/40 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060D17]/80 via-transparent to-[#060D17]/40" />
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/solutions"
+                className="px-7 py-3.5 bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase transition-colors inline-flex items-center gap-2"
+              >
+                <span>Lihat Solusi</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="px-7 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-bold text-xs tracking-wider uppercase transition-colors"
+              >
+                Konsultasikan Proyek Anda
+              </Link>
             </div>
           </div>
         </div>
