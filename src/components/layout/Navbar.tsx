@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { name: "Solutions", href: "/solutions" },
-  { name: "Projects", href: "/projects" },
-  { name: "About", href: "/about" },
+  { name: "Produk & Layanan", href: "/solutions" },
+  { name: "Proyek", href: "/projects" },
+  { name: "Tentang Kami", href: "/about" },
 ];
 
 export default function Navbar() {
@@ -36,7 +36,9 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              const isActive =
+                pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.name}
@@ -57,7 +59,7 @@ export default function Navbar() {
               href="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase bg-[#0A192F] hover:bg-[#132A4A] text-white transition-all shadow-sm rounded-none border border-[#0A192F]"
             >
-              <span>Let&apos;s Talk</span>
+              <span>Konsultasi</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -67,7 +69,7 @@ export default function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-slate-700 hover:text-slate-900 focus:outline-none"
-              aria-label="Toggle Menu"
+              aria-label="Buka Menu Navigasi"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -79,7 +81,9 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+            const isActive =
+              pathname === link.href ||
+              (link.href !== "/" && pathname.startsWith(link.href));
             return (
               <Link
                 key={link.name}
@@ -99,7 +103,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold tracking-wider uppercase bg-[#0A192F] hover:bg-[#132A4A] text-white"
             >
-              <span>Let&apos;s Talk</span>
+              <span>Konsultasi</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

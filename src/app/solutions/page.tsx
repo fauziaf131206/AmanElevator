@@ -5,26 +5,25 @@ import { ArrowRight } from "lucide-react";
 import { solutionsData } from "@/data/solutions";
 
 export const metadata = {
-  title: "Solusi Rekayasa Elevator | PT. Anugerah Makmur Andalan",
+  title: "Solusi & Produk Elevator | PT. Anugerah Makmur Andalan (AMAN Elevator)",
   description:
-    "Sistem transportasi vertikal yang memadukan keandalan teknis, efisiensi energi, dan estetika desain kontemporer.",
+    "9 lini produk transportasi vertikal resmi AMAN Elevator: Passenger Elevator (SMR & MRL), Home Elevator, Observation Elevator, Freight Elevator, Automobile Elevator, Escalator, Moving Walk, dan Dumbwaiter.",
 };
 
 export default function SolutionsPage() {
   return (
-    <div className="bg-white">
-      {/* Header Banner */}
-      <section className="bg-navy-950 text-white py-20 sm:py-28 relative overflow-hidden">
-        <div className="absolute inset-0 engineering-grid opacity-20 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-4">
-            Rangkaian Solusi
+    <div className="bg-white text-slate-900">
+      {/* Header Banner - Light Editorial */}
+      <section className="bg-white border-b border-slate-200 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB] font-semibold mb-4">
+            Produk &amp; Layanan (9 Tipe Unit)
           </p>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight uppercase max-w-4xl leading-tight">
-            Solutions Engineered For Every Vertical Journey.
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-4xl leading-[1.1] text-[#0A192F]">
+            Katalog Lift, Eskalator &amp; Moving Walk AMAN Elevator
           </h1>
-          <p className="mt-6 text-slate-300 max-w-2xl text-base sm:text-lg leading-relaxed">
-            Sistem transportasi vertikal yang memadukan keandalan teknis, efisiensi energi, dan estetika desain kontemporer untuk setiap kebutuhan arsitektur.
+          <p className="mt-6 text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed">
+            Pilih tipe unit sesuai kebutuhan kapasitas beban, ukuran ruang luncur (hoistway), dan fungsi bangunan Anda—mulai dari gedung perkantoran, hotel, rumah sakit, pabrik, hingga hunian pribadi.
           </p>
         </div>
       </section>
@@ -37,13 +36,12 @@ export default function SolutionsPage() {
             <div
               key={item.id}
               id={item.slug}
-              className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${
-                isReversed ? "lg:flex-row-reverse" : ""
-              }`}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-16 border-b border-slate-100 last:border-b-0 last:pb-0"
             >
               {/* Product Visual */}
-              <div
-                className={`lg:col-span-7 bg-slate-900 border border-slate-200 relative aspect-16/10 flex items-end overflow-hidden group shadow-lg ${
+              <Link
+                href={item.specsUrl}
+                className={`lg:col-span-7 bg-slate-900 border border-slate-200 relative aspect-16/10 flex items-end overflow-hidden group shadow-sm ${
                   isReversed ? "lg:order-2" : "lg:order-1"
                 }`}
               >
@@ -55,14 +53,14 @@ export default function SolutionsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
                 <div className="p-6 sm:p-8 relative z-10">
-                  <span className="text-xs font-mono text-blue-400 tracking-widest block mb-1">
+                  <span className="text-xs font-mono text-blue-300 tracking-widest block mb-1">
                     {item.number} / {item.category}
                   </span>
-                  <p className="text-lg font-bold text-white tracking-wider uppercase">
+                  <p className="text-lg sm:text-xl font-bold text-white tracking-wide uppercase">
                     {item.title}
                   </p>
                 </div>
-              </div>
+              </Link>
 
               {/* Product Info */}
               <div
@@ -70,10 +68,10 @@ export default function SolutionsPage() {
                   isReversed ? "lg:order-1" : "lg:order-2"
                 }`}
               >
-                <div className="text-xs font-bold text-blue-600 uppercase tracking-widest">
+                <div className="text-xs font-bold text-[#2563EB] uppercase tracking-widest">
                   {item.number} / {item.category}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#0A192F] tracking-tight">
                   {item.title}
                 </h2>
                 <p className="text-slate-600 text-sm leading-relaxed">
@@ -96,9 +94,9 @@ export default function SolutionsPage() {
                 <div className="pt-4">
                   <Link
                     href={item.specsUrl}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-slate-900 uppercase tracking-widest hover:text-blue-600 group transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0A192F] uppercase tracking-widest hover:text-[#2563EB] group transition-colors"
                   >
-                    <span>Spesifikasi Teknis</span>
+                    <span>Lihat Spesifikasi Teknis</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>

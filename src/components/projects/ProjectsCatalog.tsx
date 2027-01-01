@@ -1,14 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MapPin, Layers, Box } from "lucide-react";
 import { projectsData } from "@/data/projects";
 
-const categories = [
-  { id: "all", label: "ALL PROJECTS" },
-  { id: "residential", label: "RESIDENTIAL" },
-  { id: "commercial", label: "COMMERCIAL" },
-  { id: "industrial", label: "INDUSTRIAL" },
+const productFilters = [
+  { id: "all", label: "Semua Proyek" },
+  { id: "passenger", label: "Passenger Lift" },
+  { id: "bed", label: "Bed Lift (Rumah Sakit)" },
+  { id: "cargo", label: "Freight / Cargo Lift" },
+  { id: "dumbwaiter", label: "Dumbwaiter" },
 ];
 
 export default function ProjectsCatalog() {
@@ -17,7 +20,7 @@ export default function ProjectsCatalog() {
   const filteredProjects =
     activeTab === "all"
       ? projectsData
-      : projectsData.filter((p) => p.category === activeTab);
+      : projectsData.filter((p) => p.productType === activeTab);
 
   const featuredProject = filteredProjects[0];
   const remainingProjects = filteredProjects.slice(1);
@@ -25,22 +28,22 @@ export default function ProjectsCatalog() {
   return (
     <>
       {/* Filter Tabs */}
-      <section className="border-b border-slate-200 sticky top-20 bg-white/95 backdrop-blur-md z-30">
+      <section className="bg-white sticky top-20 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-6 sm:gap-10 overflow-x-auto">
-            {categories.map((cat) => {
-              const isActive = activeTab === cat.id;
+          <div className="flex gap-6 sm:gap-8 border-b border-slate-200 overflow-x-auto">
+            {productFilters.map((tab) => {
+              const isActive = activeTab === tab.id;
               return (
                 <button
-                  key={cat.id}
-                  onClick={() => setActiveTab(cat.id)}
-                  className={`py-4 text-xs font-bold uppercase tracking-widest transition-colors whitespace-nowrap cursor-pointer border-b-2 ${
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`pb-3 pt-2 text-[11px] font-bold uppercase tracking-widest transition-colors whitespace-nowrap cursor-pointer border-b-2 -mb-px ${
                     isActive
-                      ? "border-[#2563EB] text-[#0A192F]"
+                      ? "border-[#2563EB] text-[#2563EB]"
                       : "border-transparent text-slate-500 hover:text-slate-900"
                   }`}
                 >
-                  {cat.label}
+                  {tab.label}
                 </button>
               );
             })}
@@ -48,103 +51,82 @@ export default function ProjectsCatalog() {
         </div>
       </section>
 
-      {/* Projects Editorial Layout */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* 1. Featured Full-Width Project */}
+      {/* Projects Content */}
+      <section className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {featuredProject && (
-          <article className="group border-b border-slate-200 pb-14">
-            <div className="aspect-16/9 sm:aspect-21/9 bg-slate-200 relative overflow-hidden flex items-center justify-center border border-slate-200">
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-500">
-                {featuredProject.title}
-              </span>
-              {featuredProject.tag && (
-                <span className="absolute top-4 left-4 bg-white/95 text-[#0A192F] text-[10px] uppercase font-mono tracking-wider px-3 py-1 border border-slate-200">
-                  {featuredProject.tag}
-                </span>
-              )}
-            </div>
-
-            <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-8 space-y-3">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                  <span className="font-mono uppercase tracking-widest text-[#2563EB] font-semibold">
-                    {featuredProject.categoryLabel}
+          <article className="group relative aspect-16/10 sm:aspect-16/9 bg-slate-200 overflow-hidden mb-14 rounded-lg border border-slate-200">
+            <Image
+              src={featuredProject.image}
+              alt={featuredProject.name}
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="bg-white text-[#0A192F] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+                    {featuredProject.productLabel}
                   </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                    {featuredProject.location}
+                  <span className="bg-white/90 text-[#0A192F] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
+                    {featuredProject.floors} Lantai • {featuredProject.qty} Unit
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-bold text-[#0A192F] tracking-tight group-hover:text-[#2563EB] transition-colors">
-                  {featuredProject.title}
+                <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                  {featuredProject.name}
                 </h2>
-                {featuredProject.description && (
-                  <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-                    {featuredProject.description}
-                  </p>
-                )}
+                <p className="text-xs text-slate-200 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                  <span>{featuredProject.location}</span>
+                </p>
               </div>
-
-              <div className="lg:col-span-4 lg:text-right">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0A192F] group-hover:text-[#2563EB] transition-colors">
-                  <span>VIEW DETAILS</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/40 bg-slate-900/40 text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-[#0A192F] transition-colors shrink-0"
+              >
+                <span>KONSULTASI SERUPA</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </article>
         )}
 
-        {/* 2. Remaining Projects - Staggered 2-Column Editorial Grid */}
         {remainingProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 items-start">
-            {remainingProjects.map((project, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {remainingProjects.map((project) => (
               <article
                 key={project.id}
-                className={`group flex flex-col ${
-                  index % 2 === 1 ? "md:mt-16" : ""
-                }`}
+                className="group bg-white border border-slate-200 hover:border-[#2563EB] transition-colors flex flex-col overflow-hidden rounded-lg"
               >
-                {/* Clean Gray Image Placeholder */}
-                <div className="aspect-16/11 bg-slate-200 relative overflow-hidden flex items-center justify-center border border-slate-200">
-                  <span className="text-xs font-mono uppercase tracking-widest text-slate-500">
-                    {project.title}
-                  </span>
-                  {project.tag && (
-                    <span className="absolute top-4 left-4 bg-white/95 text-[#0A192F] text-[10px] uppercase font-mono tracking-wider px-2.5 py-1 border border-slate-200">
-                      {project.tag}
-                    </span>
-                  )}
+                <div className="aspect-4/3 bg-slate-200 relative overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-
-                {/* Info */}
-                <div className="pt-6 space-y-3 border-b border-slate-200 pb-6">
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                    <span className="font-mono uppercase tracking-widest text-[#2563EB] font-semibold">
-                      {project.categoryLabel}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <span className="inline-block border border-slate-300 bg-slate-50 text-[#0A192F] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
+                      {project.productLabel}
                     </span>
-                    <span className="text-slate-300">•</span>
-                    <span className="inline-flex items-center gap-1.5">
+                    <h3 className="text-lg font-bold text-[#0A192F] group-hover:text-[#2563EB] transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="text-xs text-slate-500 flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      {project.location}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#0A192F] group-hover:text-[#2563EB] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  {project.description && (
-                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
-                      {project.description}
+                      <span>{project.location}</span>
                     </p>
-                  )}
-
-                  <div className="pt-2">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0A192F] group-hover:text-[#2563EB] transition-colors">
-                      <span>VIEW DETAILS</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
+                      {project.floors} Lantai
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Box className="w-3.5 h-3.5 text-[#2563EB]" />
+                      Qty: {project.qty} Unit
                     </span>
                   </div>
                 </div>
@@ -152,13 +134,6 @@ export default function ProjectsCatalog() {
             ))}
           </div>
         )}
-
-        {/* Load More Action */}
-        <div className="pt-6 text-center">
-          <button className="px-8 py-3.5 border border-slate-300 text-[#0A192F] hover:border-[#0A192F] hover:bg-[#0A192F] hover:text-white font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer">
-            Muat Proyek Lainnya
-          </button>
-        </div>
       </section>
     </>
   );

@@ -4,31 +4,31 @@ import { ArrowRight, ShieldCheck, Wrench, RefreshCw, Cpu } from "lucide-react";
 import { timelineData } from "@/data/timeline";
 
 export const metadata = {
-  title: "Tentang Kami | PT. Anugerah Makmur Andalan (AMAN)",
+  title: "Tentang Kami | PT. Anugerah Makmur Andalan (AMAN Elevator)",
   description:
-    "Membangun masa depan mobilitas vertikal di Indonesia dengan rekayasa presisi dan keandalan tanpa kompromi.",
+    "PT. Anugerah Makmur Andalan (AMAN Elevator) berdiri sejak 10 Agustus 2009 (Akta Notaris Eny Sulaksono, SH, No. 2) menyediakan solusi elevator, eskalator, dan perawatan terpadu di Indonesia.",
 };
 
 const expertise = [
   {
     icon: Cpu,
-    title: "ENGINEERING",
-    description: "Desain mekanikal dan elektrikal presisi tinggi untuk performa optimal.",
+    title: "PERANCANGAN TEKNIK",
+    description: "Desain mekanikal dan elektrikal presisi tinggi yang disesuaikan dengan struktur bangunan Anda.",
   },
   {
     icon: Wrench,
-    title: "INSTALLATION",
-    description: "Eksekusi instalasi struktural dengan standar toleransi industri nol kesalahan.",
+    title: "PEMASANGAN PRESISI",
+    description: "Eksekusi instalasi struktural oleh teknisi berpengalaman dengan standar keselamatan kerja ketat.",
   },
   {
     icon: ShieldCheck,
-    title: "MAINTENANCE",
-    description: "Pemeliharaan preventif berkelanjutan memastikan operasional tanpa henti.",
+    title: "PERAWATAN BERKALA",
+    description: "Pemeliharaan preventif berkelanjutan dan dukungan darurat 24/7 memastikan operasional tanpa henti.",
   },
   {
     icon: RefreshCw,
-    title: "MODERNIZATION",
-    description: "Pembaruan sistem retroaktif untuk efisiensi energi dan kepatuhan regulasi terkini.",
+    title: "MODERNISASI SISTEM",
+    description: "Pembaruan sistem penggerak, panel kontrol VVVF, dan estetika kabin untuk efisiensi energi terkini.",
   },
 ];
 
@@ -41,8 +41,8 @@ export default function AboutPage() {
           <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB] font-semibold mb-4">
             Tentang Perusahaan
           </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase max-w-4xl mx-auto leading-[1.08] text-[#0A192F]">
-            BUILDING THE FUTURE OF VERTICAL MOBILITY
+          <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.12] text-[#0A192F]">
+            Mitra Spesialis Pengadaan &amp; Perawatan Elevator Sejak 2009
           </h1>
         </div>
       </section>
@@ -52,17 +52,25 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0A192F] leading-tight">
-                Keunggulan Arsitektural dalam Setiap Pergerakan.
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0A192F] leading-tight">
+                Berpengalaman Menangani Proyek Gedung Komersial, Pabrik, hingga Hunian.
               </h2>
               <div className="w-12 h-0.5 bg-[#2563EB] mt-6" />
+              <div className="mt-8 p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                <p className="font-bold text-[#0A192F] uppercase tracking-wider">
+                  Legalitas &amp; Kantor Pusat
+                </p>
+                <p>PT. Anugerah Makmur Andalan (AMAN Elevator)</p>
+                <p>Akta Notaris Eny Sulaksono, SH, No. 2 • 10 Agustus 2009</p>
+                <p>Vila Dago Tol Blok I-1 No. 12, Serua, Ciputat, Tangerang Selatan - 15414</p>
+              </div>
             </div>
             <div className="lg:col-span-7 space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed">
               <p>
-                Di AMAN, kami memandang mobilitas vertikal lebih dari sekadar fungsi mekanis; ini adalah urat nadi arsitektur modern. Kami merancang, membangun, dan memelihara sistem elevator dan eskalator yang mengintegrasikan rekayasa presisi dengan keandalan absolut, memastikan aliran pergerakan yang mulus dalam struktur paling kompleks sekalipun.
+                Didirikan pada tahun 2009 (Akta Notaris Eny Sulaksono, SH, No. 2 tanggal 10 Agustus 2009), PT. Anugerah Makmur Andalan (AMAN Elevator) bergerak di bidang pengadaan, instalasi, modernisasi, dan pemeliharaan sistem transportasi vertikal. Kami membantu pemilik gedung, kontraktor, dan pengembang mendapatkan solusi lift dan eskalator yang aman, efisien daya, serta sesuai dengan spesifikasi teknis bangunan.
               </p>
               <p>
-                Pendekatan kami menolak tren sementara, berfokus pada ketahanan struktural dan standar keselamatan industri tertinggi. Setiap instalasi adalah komitmen jangka panjang terhadap nilai bangunan dan kenyamanan penggunanya. Kami membawa teknologi terdepan untuk memastikan efisiensi energi dan performa operasional tanpa kompromi.
+                Dengan dukungan teknisi lapangan berpengalaman dan ketersediaan suku cadang terjamin, kami telah dipercaya menangani berbagai proyek di gedung perkantoran, perbankan, instansi pemerintah, hotel berbintang, rumah sakit, pabrik manufaktur, hingga hunian pribadi di berbagai kota di Indonesia.
               </p>
             </div>
           </div>
@@ -77,7 +85,7 @@ export default function AboutPage() {
               Keahlian Teknis
             </h2>
             <p className="mt-3 text-slate-500 text-xs sm:text-sm">
-              Solusi komprehensif untuk siklus hidup mobilitas vertikal.
+              Solusi komprehensif untuk seluruh siklus hidup sistem transportasi vertikal.
             </p>
           </div>
 
@@ -111,7 +119,6 @@ export default function AboutPage() {
           </h2>
 
           <div className="relative">
-            {/* Vertical Center Line (Desktop) & Left Line (Mobile) */}
             <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-slate-200 -translate-x-1/2" />
             <div className="md:hidden absolute left-2 top-2 bottom-2 w-px bg-slate-200" />
 
@@ -123,7 +130,6 @@ export default function AboutPage() {
                     key={idx}
                     className="relative grid grid-cols-1 md:grid-cols-2 items-start"
                   >
-                    {/* Center Node */}
                     <div className="absolute left-2 md:left-1/2 top-1.5 w-3 h-3 rounded-full bg-white border-2 border-[#2563EB] -translate-x-1/2 z-10" />
 
                     {isLeft ? (
@@ -168,11 +174,11 @@ export default function AboutPage() {
       {/* Bottom CTA */}
       <section className="bg-[#0A192F] text-white py-24 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight mb-4">
-            LET&apos;S MOVE YOUR PROJECT FORWARD
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+            Butuh Penawaran Pengadaan, Pemasangan, atau Kontrak Servis Lift?
           </h2>
           <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mb-8 leading-relaxed">
-            Konsultasikan kebutuhan teknis infrastruktur vertikal Anda dengan tim engineering kami.
+            Diskusikan ukuran ruang luncur (hoistway), kapasitas beban, maupun jadwal survei lokasi bersama tim teknis PT. Anugerah Makmur Andalan.
           </p>
           <Link
             href="/contact"

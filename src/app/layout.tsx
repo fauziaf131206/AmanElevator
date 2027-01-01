@@ -15,16 +15,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AMAN | PT. Anugerah Makmur Andalan - Engineered for Better Movement",
+  title: "AMAN Elevator | PT. Anugerah Makmur Andalan - Rekayasa Presisi untuk Mobilitas Lebih Baik",
   description:
-    "Solusi elevator, lift, dan eskalator presisi berstandar internasional untuk kebutuhan residensial, komersial, dan industri di seluruh Indonesia.",
+    "PT. Anugerah Makmur Andalan (AMAN Elevator) menyediakan solusi elevator, home lift, freight elevator, eskalator, moving walk, dan dumbwaiter berstandar internasional sejak 2009.",
   keywords: [
+    "AMAN Elevator",
+    "PT Anugerah Makmur Andalan",
     "elevator Indonesia",
     "passenger elevator",
-    "home lift",
-    "cargo elevator",
+    "home elevator",
+    "freight elevator",
     "eskalator",
-    "PT Anugerah Makmur Andalan",
+    "moving walk",
+    "dumbwaiter",
     "servis elevator",
   ],
 };

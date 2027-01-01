@@ -11,7 +11,7 @@ export default function ContactPage() {
     company: "",
     email: "",
     phone: "",
-    projectType: "Commercial Building",
+    projectType: "Small Machine Room Passenger Elevator",
     message: "",
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -28,26 +28,25 @@ export default function ContactPage() {
       company: "",
       email: "",
       phone: "",
-      projectType: "Commercial Building",
+      projectType: "Small Machine Room Passenger Elevator",
       message: "",
     });
     setFormSubmitted(false);
   };
 
   return (
-    <div className="bg-white">
-      {/* Header Banner */}
-      <section className="bg-navy-950 text-white py-20 sm:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 engineering-grid opacity-20 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <p className="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">
+    <div className="bg-white text-slate-900">
+      {/* Header Banner - Light Editorial */}
+      <section className="bg-white border-b border-slate-200 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB] font-semibold mb-3">
             Konsultasi Teknis
           </p>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight uppercase leading-tight">
-            Let&apos;s Talk.
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#0A192F]">
+            Konsultasi Proyek &amp; Survei Lokasi
           </h1>
-          <p className="mt-4 text-slate-300 max-w-xl text-base sm:text-lg leading-relaxed">
-            Punya kebutuhan elevator untuk proyek Anda? Tim engineer kami siap memberikan solusi vertikal transportasi terbaik untuk bangunan Anda.
+          <p className="mt-4 text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed">
+            Kirimkan detail kebutuhan proyek Anda—mulai dari ukuran ruang luncur (hoistway), kapasitas beban, jumlah lantai, hingga jadwal survei lokasi—tim teknis PT. Anugerah Makmur Andalan siap membantu Anda.
           </p>
         </div>
       </section>
@@ -58,49 +57,63 @@ export default function ContactPage() {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">
-                Sales &amp; Inquiry
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
+                Telepon Kantor &amp; Konsultasi Proyek
               </p>
               <a
-                href="tel:+62215550123"
-                className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors block"
+                href="tel:+622174644348"
+                className="text-2xl font-bold text-[#0A192F] hover:text-[#2563EB] transition-colors block"
               >
-                +62 21 555 0123
+                021-7464 4348
               </a>
-              <a
-                href="mailto:sales@aman-elevator.co.id"
-                className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-              >
-                sales@aman-elevator.co.id
-              </a>
+              <div className="mt-3 space-y-1 text-sm text-slate-600">
+                <p className="font-semibold text-[#0A192F]">Layanan Ponsel / WhatsApp:</p>
+                <p>
+                  <a href="tel:+6281585424067" className="hover:text-[#2563EB] transition-colors">
+                    081585424067
+                  </a>{" "}
+                  |{" "}
+                  <a href="tel:+6281229029009" className="hover:text-[#2563EB] transition-colors">
+                    081229029009
+                  </a>{" "}
+                  |{" "}
+                  <a href="tel:+6281316213312" className="hover:text-[#2563EB] transition-colors">
+                    081316213312
+                  </a>
+                </p>
+              </div>
             </div>
 
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">
-                Technical Support (24/7)
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
+                Email Resmi
               </p>
-              <a
-                href="tel:+62215550124"
-                className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors block"
-              >
-                +62 21 555 0124
-              </a>
-              <a
-                href="mailto:support@aman-elevator.co.id"
-                className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
-              >
-                support@aman-elevator.co.id
-              </a>
+              <div className="space-y-1 text-sm">
+                <a
+                  href="mailto:aman.elevator@yahoo.com"
+                  className="text-slate-700 hover:text-[#2563EB] transition-colors block font-medium"
+                >
+                  aman.elevator@yahoo.com
+                </a>
+                <a
+                  href="mailto:info_amanelevators@yahoo.com"
+                  className="text-slate-700 hover:text-[#2563EB] transition-colors block font-medium"
+                >
+                  info_amanelevators@yahoo.com
+                </a>
+              </div>
             </div>
 
             <div className="pt-4 border-t border-slate-200">
               <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
-                Headquarters
+                Kantor Pusat (Head Office)
               </p>
-              <address className="not-italic text-sm text-slate-700 space-y-1">
-                <p className="font-semibold text-slate-900">PT. Anugerah Makmur Andalan</p>
-                <p>Jl. Jend. Sudirman Kav. 21, Wisma AMAN Lt. 15</p>
-                <p>Jakarta Selatan 12920, Indonesia</p>
+              <address className="not-italic text-sm text-slate-700 space-y-1 leading-relaxed">
+                <p className="font-semibold text-[#0A192F]">
+                  PT. Anugerah Makmur Andalan (AMAN Elevator)
+                </p>
+                <p>Vila Dago Tol Blok I-1 No. 12, Serua, Ciputat</p>
+                <p>Tangerang Selatan - 15414, Indonesia</p>
               </address>
             </div>
           </div>
@@ -110,15 +123,15 @@ export default function ContactPage() {
             {formSubmitted ? (
               <div className="text-center py-12 space-y-4">
                 <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-xl font-bold text-[#0A192F]">
                   Pesan Anda Telah Terkirim
                 </h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Terima kasih telah menghubungi AMAN. Tim engineer teknis kami akan meninjau spesifikasi Anda dan merespons dalam 1x24 jam kerja.
+                  Terima kasih telah menghubungi PT. Anugerah Makmur Andalan. Tim teknis kami akan meninjau spesifikasi Anda dan segera menghubungi Anda kembali.
                 </p>
                 <button
                   onClick={handleReset}
-                  className="mt-4 px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-slate-900 text-white cursor-pointer hover:bg-slate-800 transition-colors"
+                  className="mt-4 px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#0A192F] text-white cursor-pointer hover:bg-slate-800 transition-colors"
                 >
                   Kirim Pesan Lain
                 </button>
@@ -137,7 +150,7 @@ export default function ContactPage() {
                       id="fullName"
                       required
                       type="text"
-                      placeholder="John Doe"
+                      placeholder="Budi Santoso"
                       value={formData.fullName}
                       onChange={(e) =>
                         setFormData({ ...formData, fullName: e.target.value })
@@ -150,12 +163,12 @@ export default function ContactPage() {
                       htmlFor="company"
                       className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
                     >
-                      Perusahaan / Organisasi
+                      Perusahaan / Instansi
                     </label>
                     <input
                       id="company"
                       type="text"
-                      placeholder="PT. Maju Mundur"
+                      placeholder="PT. Contoh Sejahtera"
                       value={formData.company}
                       onChange={(e) =>
                         setFormData({ ...formData, company: e.target.value })
@@ -177,7 +190,7 @@ export default function ContactPage() {
                       id="email"
                       required
                       type="email"
-                      placeholder="john@example.com"
+                      placeholder="nama@perusahaan.co.id"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -196,7 +209,7 @@ export default function ContactPage() {
                       id="phone"
                       required
                       type="tel"
-                      placeholder="+62 812 3456 7890"
+                      placeholder="0812-xxxx-xxxx"
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
@@ -211,7 +224,7 @@ export default function ContactPage() {
                     htmlFor="projectType"
                     className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
                   >
-                    Jenis Proyek
+                    Jenis Produk / Layanan
                   </label>
                   <select
                     id="projectType"
@@ -221,12 +234,22 @@ export default function ContactPage() {
                     }
                     className="w-full px-4 py-3 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
                   >
-                    <option value="Commercial Building">Gedung Komersial / Perkantoran</option>
-                    <option value="Residential">Residensial / Apartemen</option>
-                    <option value="Home Lift">Private Luxury Villa / Home Lift</option>
-                    <option value="Industrial">Industri / Pabrik / Gudang</option>
-                    <option value="Hospital">Rumah Sakit / Fasilitas Medis</option>
-                    <option value="Modernization">Modernisasi Elevator Lama</option>
+                    <option value="Small Machine Room Passenger Elevator">
+                      Small Machine Room Passenger Elevator
+                    </option>
+                    <option value="Machine Room-Less (MRL) Passenger Elevator">
+                      Machine Room-Less (MRL) Passenger Elevator
+                    </option>
+                    <option value="Home Elevator">Home Elevator</option>
+                    <option value="Observation Elevator">Observation Elevator</option>
+                    <option value="Freight Elevator">Freight Elevator</option>
+                    <option value="Automobile Elevator">Automobile Elevator</option>
+                    <option value="Escalator (30°)">Escalator (30°)</option>
+                    <option value="Moving Walk (12°)">Moving Walk (12°)</option>
+                    <option value="Dumbwaiter Elevator">Dumbwaiter Elevator</option>
+                    <option value="Perawatan / Modernisasi">
+                      Perawatan Rutin / Modernisasi Elevator
+                    </option>
                   </select>
                 </div>
 
@@ -252,7 +275,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-4 bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Kirim Pesan</span>
@@ -269,15 +292,17 @@ export default function ContactPage() {
           <div className="bg-slate-200 border border-slate-300 h-64 sm:h-80 relative flex items-center justify-center overflow-hidden">
             <Image
               src="/images/map-jakarta.jpg"
-              alt="Peta Lokasi Kantor AMAN Sudirman Kuningan Jakarta"
+              alt="Peta Lokasi Kantor Pusat PT. Anugerah Makmur Andalan"
               fill
               className="object-cover"
             />
             <div className="relative z-10 text-center p-6 bg-white/95 backdrop-blur-sm border border-slate-300 shadow max-w-sm">
-              <MapPin className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-              <p className="font-bold text-slate-900 text-sm">Wisma AMAN - Lt. 15</p>
+              <MapPin className="w-6 h-6 text-[#2563EB] mx-auto mb-2" />
+              <p className="font-bold text-[#0A192F] text-sm">
+                Kantor Pusat AMAN Elevator
+              </p>
               <p className="text-xs text-slate-600 mt-1">
-                Jl. Jend. Sudirman Kav. 21, Jakarta Selatan
+                Vila Dago Tol Blok I-1 No. 12, Serua, Ciputat, Tangerang Selatan - 15414
               </p>
             </div>
           </div>
@@ -287,11 +312,11 @@ export default function ContactPage() {
       {/* FAQ Section */}
       <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 uppercase tracking-tight">
-            Frequently Asked Questions
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#0A192F] uppercase tracking-tight">
+            Pertanyaan yang Sering Diajukan
           </h2>
           <p className="text-slate-500 text-xs mt-2 uppercase tracking-wider">
-            Pertanyaan yang sering diajukan seputar konsultasi dan proyek
+            Informasi seputar konsultasi, pengadaan, dan perawatan elevator
           </p>
         </div>
 
@@ -302,12 +327,13 @@ export default function ContactPage() {
               <div key={faq.id} className="py-4">
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : faq.id)}
-                  className="w-full flex items-center justify-between text-left py-2 font-semibold text-slate-900 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between text-left py-2 font-semibold text-[#0A192F] hover:text-[#2563EB] transition-colors cursor-pointer"
                 >
                   <span className="text-sm sm:text-base pr-4">{faq.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? "rotate-180 text-blue-600" : ""
-                      }`}
+                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${
+                      isOpen ? "rotate-180 text-[#2563EB]" : ""
+                    }`}
                   />
                 </button>
                 {isOpen && (

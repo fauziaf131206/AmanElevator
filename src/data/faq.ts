@@ -3,32 +3,32 @@ import { FAQItem } from "@/types";
 export const generalFaqs: FAQItem[] = [
   {
     id: "faq-1",
-    question: "Berapa lama proses instalasi elevator biasanya memakan waktu?",
+    question: "Berapa lama proses pengadaan dan instalasi elevator biasanya memakan waktu?",
     answer:
-      "Tergantung pada kompleksitas struktural dan jumlah lantai bangunan, instalasi standar memakan waktu 4 hingga 8 minggu setelah hoistway/poros lift siap secara sipil dan unit tiba di lokasi.",
+      "Tergantung pada spesifikasi teknis dan jumlah lantai bangunan, proses instalasi dan komisioning standar memakan waktu sekitar 4 hingga 8 minggu setelah struktur ruang luncur (hoistway) siap secara sipil dan unit tiba di lokasi proyek.",
   },
   {
     id: "faq-2",
-    question: "Apakah AMAN menyediakan layanan perawatan darurat 24/7?",
+    question: "Apakah AMAN Elevator menyediakan layanan perawatan darurat 24/7?",
     answer:
-      "Ya. Kami memiliki tim respons darurat khusus 24 jam dengan waktu respon cepat di berbagai kota besar di Indonesia untuk memastikan keselamatan pengguna dan meminimalkan downtime.",
+      "Ya. Kami memiliki tim teknisi respons cepat yang siap melayani perawatan rutin maupun penanganan darurat 24 jam untuk memastikan keselamatan pengguna dan meminimalkan waktu henti operasional.",
   },
   {
     id: "faq-3",
-    question: "Bisakah elevator lama saya dimodernisasi, atau haruskah diganti seluruhnya?",
+    question: "Apakah elevator lama dapat dimodernisasi tanpa mengganti seluruh unit?",
     answer:
-      "Sebagian besar elevator dapat dimodernisasi tanpa mengganti seluruh struktur rel atau poros. Kami menyediakan paket modernisasi sistem penggerak (drive), kontrol VVVF, panel pintu, dan estetika kabin secara parsial maupun menyeluruh.",
+      "Sebagian besar elevator dapat dimodernisasi tanpa membongkar seluruh struktur rel atau poros. Kami menyediakan paket modernisasi sistem penggerak, panel kontrol VVVF, operator pintu, serta peremajaan interior kabin.",
   },
   {
     id: "faq-4",
-    question: "Apakah AMAN melayani modernisasi elevator merk lain?",
+    question: "Apakah AMAN melayani servis dan modernisasi elevator merek lain?",
     answer:
-      "Ya, tim insinyur AMAN tersertifikasi untuk menangani peremajaan teknis dan modernisasi sistem berbagai merek elevator global dengan suku cadang berstandar industri.",
+      "Ya. Tim teknisi kami berpengalaman menangani perawatan berkala, perbaikan, dan modernisasi berbagai merek elevator komersial maupun residensial dengan ketersediaan suku cadang terjamin.",
   },
   {
     id: "faq-5",
-    question: "Bagaimana prosedur klaim garansi atau servis berkala?",
+    question: "Bagaimana prosedur konsultasi spesifikasi dan survei lokasi proyek?",
     answer:
-      "Setiap proyek baru mendapatkan garansi komprehensif serta kontrak servis preventif berkala. Tim kami menjadwalkan inspeksi rutin bulanan dan laporan riwayat kesehatan lift secara transparan.",
+      "Anda dapat menghubungi kantor kami melalui formulir konsultasi, telepon (021-7464 4348), atau WhatsApp. Tim engineering kami akan membantu analisis kebutuhan kapasitas, ukuran shaft, serta penjadwalan survei teknis ke lokasi proyek Anda.",
   },
 ];

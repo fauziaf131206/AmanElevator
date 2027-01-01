@@ -2,27 +2,27 @@ import { TimelineMilestone } from "@/types";
 
 export const timelineData: TimelineMilestone[] = [
   {
-    year: "2005",
-    title: "Fondasi Operasional",
+    year: "2009",
+    title: "Pendirian Resmi Perusahaan",
     description:
-      "Pendirian AMAN dengan fokus pada penyediaan layanan perawatan elevator standar industri untuk bangunan komersial menengah.",
+      "PT. Anugerah Makmur Andalan (AMAN Elevator) didirikan secara resmi berdasarkan Akta Notaris Eny Sulaksono, SH, No. 2 tanggal 10 Agustus 2009 sebagai penyedia solusi pengadaan, instalasi, dan perawatan elevator.",
   },
   {
-    year: "2012",
-    title: "Ekspansi Struktural",
+    year: "2013",
+    title: "Ekspansi Proyek Komersial & Instansi",
     description:
-      "Memperluas kapasitas engineering untuk instalasi proyek gedung tinggi (high-rise) dan integrasi sistem eskalator kompleks.",
+      "Memperluas jangkauan layanan engineering untuk gedung perkantoran pemerintah, perbankan nasional, hotel berbintang, serta fasilitas pendidikan dan industri di berbagai kota besar Indonesia.",
   },
   {
     year: "2018",
-    title: "Integrasi Teknologi",
+    title: "Modernisasi & Sistem Hemat Energi",
     description:
-      "Penerapan sistem monitoring IoT prediktif untuk manajemen armada vertikal, meningkatkan efisiensi waktu operasional (uptime).",
+      "Mengintegrasikan teknologi traksi gearless PMSM, kontrol VVVF hemat energi, serta layanan perawatan preventif dan modernisasi sistem elevator lintas merek.",
   },
   {
     year: "Sekarang",
-    title: "Kepemimpinan Mobilitas",
+    title: "Mitra Mobilitas Vertikal Terpercaya",
     description:
-      "Menjadi standar tolak ukur dalam modernisasi dan efisiensi mobilitas vertikal di lanskap arsitektur korporat dan residensial Indonesia.",
+      "Terus berkomitmen menghadirkan 9 lini produk transportasi vertikal berstandar keselamatan internasional dengan dukungan teknisi berpengalaman 24/7 di seluruh Indonesia.",
   },
 ];
